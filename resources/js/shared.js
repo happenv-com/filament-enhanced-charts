@@ -106,6 +106,13 @@ export function darkOverrides(base) {
     }
 
     const overrides = {
+        // The chart background stays transparent (the card shows through), so
+        // ECharts would take the chart for a light one: every label drawn
+        // outside its element without a colour of its own (a mark line's
+        // version, a mark area's name, an end label) got dark text in a thick
+        // white outline. Saying the chart is dark gives such labels light text
+        // in a dark outline instead.
+        darkMode: true,
         textStyle: { color: text },
         tooltip: {
             backgroundColor: '#1f2937', // gray-800
@@ -221,16 +228,48 @@ export function darkOverrides(base) {
 
             const ownColor = series && series.label && series.label.color
 
-            return merge({}, (overrides.series && overrides.series[i]) || {}, {
-                label: ownColor
-                    ? {}
-                    : { color: text, textBorderColor: 'rgba(0, 0, 0, 0.55)' },
-                labelLine: { lineStyle: { color: axis } },
-            })
+            return merge(
+                {},
+                (overrides.series && overrides.series[i]) || {},
+                {
+                    label: ownColor
+                        ? {}
+                        : {
+                              color: text,
+                              textBorderColor: 'rgba(0, 0, 0, 0.55)',
+                          },
+                    labelLine: { lineStyle: { color: axis } },
+                },
+                markLabelStyle(series, text),
+            )
         })
     }
 
     return overrides
+}
+
+// Mark line and mark area labels and a line's end label sit on the panel,
+// beside the line or above the band (a deployment's version, a threshold's
+// name, the last value). On a dark panel they take the panel's text colour
+// and, like the legend, no outline at all: a label with a colour of its own is
+// drawn without one. Only what a series has is styled (a bare `markLine` would
+// add an empty component), and a colour the developer set is kept.
+function markLabelStyle(series, text) {
+    const style = {}
+
+    for (const key of ['markLine', 'markArea']) {
+        const mark = series && series[key]
+        if (mark && !(mark.label && mark.label.color)) {
+            style[key] = { label: { color: text } }
+        }
+    }
+
+    const endLabel = series && series.endLabel
+    if (endLabel && !endLabel.color) {
+        style.endLabel = { color: text }
+    }
+
+    return style
 }
 
 // The first non-transparent background up the DOM from the chart — i.e. the card
