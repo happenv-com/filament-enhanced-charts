@@ -46,6 +46,19 @@ it('dark mode keeps explicit series label colours and leaves treemap labels alon
         ->toContain('const ownColor = series && series.label && series.label.color');
 });
 
+it('dark mode draws labels outside their element without a white outline', function (): void {
+    // With a transparent background ECharts takes the chart for a light one and
+    // outlines such labels (a mark line's version, an end label) in white.
+    $shared = file_get_contents(__DIR__ . '/../resources/js/shared.js');
+
+    expect($shared)
+        ->toContain('darkMode: true,')
+        ->toContain("for (const key of ['markLine', 'markArea'])")
+        ->toContain('if (mark && !(mark.label && mark.label.color))')
+        ->toContain('if (endLabel && !endLabel.color)')
+        ->toContain('markLabelStyle(series, text)');
+});
+
 it('dark mode restyles slider data zooms', function (): void {
     $shared = file_get_contents(__DIR__ . '/../resources/js/shared.js');
 
