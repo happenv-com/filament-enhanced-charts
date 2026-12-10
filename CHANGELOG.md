@@ -2,6 +2,23 @@
 
 All notable changes to `filament-enhanced-charts` are documented in this file. Each section is written automatically from the GitHub release notes when a release is published — do not edit it by hand.
 
+## v1.8.1 - 2026-12-10
+
+<!-- Release notes generated using configuration in .github/release.yml at 1.x -->
+### What's Changed
+
+#### Dependencies
+
+* chore(deps): bump trufflesecurity/trufflehog from 3.99.8 to 3.99.9 in the github-actions group by @dependabot[bot] in https://github.com/happenv-com/filament-enhanced-charts/pull/33
+* chore(deps-dev): bump prettier from 3.9.10 to 3.10.1 in the npm group by @dependabot[bot] in https://github.com/happenv-com/filament-enhanced-charts/pull/34
+* chore(deps): bump the github-actions group with 2 updates by @dependabot[bot] in https://github.com/happenv-com/filament-enhanced-charts/pull/35
+
+#### Other
+
+* fix: dark mode draws mark line, mark area and end labels without a white outline by @webard in https://github.com/happenv-com/filament-enhanced-charts/pull/37
+
+**Full Changelog**: https://github.com/happenv-com/filament-enhanced-charts/compare/v1.8.0...v1.8.1
+
 ## v1.8.0 - 2026-11-17
 
 <!-- Release notes generated using configuration in .github/release.yml at 1.x -->
