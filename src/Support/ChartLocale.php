@@ -17,10 +17,15 @@ final class ChartLocale
     {
         $locale = app()->getLocale();
 
+        // Kept in a variable on purpose. PHP 8.5 never frees the nested arrays when the first
+        // argument of array_replace_recursive() is a temporary that holds references, and a
+        // translated array does: the translator walks its lines by reference.
+        $english = self::strings('en');
+
         return [
             // ECharts registers locales by name; 'pt_BR' becomes 'PT-BR'.
             'name' => strtoupper(str_replace('_', '-', $locale)),
-            'strings' => array_replace_recursive(self::strings('en'), self::strings($locale)),
+            'strings' => array_replace_recursive($english, self::strings($locale)),
         ];
     }
 
