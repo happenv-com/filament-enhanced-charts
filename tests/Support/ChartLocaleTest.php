@@ -107,3 +107,22 @@ it('passes the locale to the widget and the table cells, which register it with 
         ->and(file_get_contents($root . 'resources/js/index.js'))->toContain('locale: useLocale(this.locale)')
         ->and(file_get_contents($root . 'resources/js/column.js'))->toContain('locale: useLocale(this.locale)');
 });
+
+it('leaves nothing in memory after it is read', function (): void {
+    app()->setLocale('pl');
+
+    $read = function (int $times): void {
+        for ($i = 0; $i < $times; $i++) {
+            ChartLocale::current();
+        }
+
+        gc_collect_cycles();
+    };
+
+    $read(10);
+    $before = memory_get_usage();
+    $read(200);
+
+    // One lost array takes about 15 KB, so 200 of them would be 3 MB.
+    expect(memory_get_usage() - $before)->toBeLessThan(50_000);
+});
