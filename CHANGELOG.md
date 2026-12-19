@@ -2,6 +2,21 @@
 
 All notable changes to `filament-enhanced-charts` are documented in this file. Each section is written automatically from the GitHub release notes when a release is published — do not edit it by hand.
 
+## v1.8.2 - 2026-12-19
+
+<!-- Release notes generated using configuration in .github/release.yml at 1.x -->
+### What's Changed
+
+#### Dependencies
+
+* chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 in the github-actions group by @dependabot[bot] in https://github.com/happenv-com/filament-enhanced-charts/pull/36
+
+#### Other
+
+* fix: reading the chart locale no longer leaks memory in long-running workers by @webard in https://github.com/happenv-com/filament-enhanced-charts/pull/40
+
+**Full Changelog**: https://github.com/happenv-com/filament-enhanced-charts/compare/v1.8.1...v1.8.2
+
 ## v1.8.1 - 2026-12-10
 
 <!-- Release notes generated using configuration in .github/release.yml at 1.x -->
