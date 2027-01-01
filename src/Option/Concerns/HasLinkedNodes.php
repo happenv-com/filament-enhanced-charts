@@ -52,7 +52,7 @@ trait HasLinkedNodes
      */
     protected function linkedNodesArray(): array
     {
-        $links = $this->links !== null ? Normalize::value($this->links) : null;
+        $links = $this->links !== null ? Normalize::data($this->links) : null;
 
         $result = [];
         $data = $this->buildNodes($links);
@@ -79,7 +79,7 @@ trait HasLinkedNodes
         $configByName = [];
         if ($this->nodes !== null) {
             foreach ($this->nodes as $item) {
-                $node = Normalize::value($item);
+                $node = Normalize::data($item);
                 if (is_array($node) && isset($node['name'])) {
                     $configByName[$node['name']] = $node;
                 }

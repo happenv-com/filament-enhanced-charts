@@ -35,7 +35,7 @@ final class CategoryAxis extends Axis
         $axis = parent::build();
 
         if ($this->data !== null) {
-            $axis['data'] = Normalize::value($this->data);
+            $axis['data'] = Normalize::data($this->data);
         }
 
         return $axis;

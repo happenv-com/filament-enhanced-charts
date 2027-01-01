@@ -7,6 +7,8 @@ use Filament\Support\Colors\Color;
 use Filament\Support\RawJs;
 use Happenv\FilamentEnhancedCharts\Option\Contracts\Node;
 use Illuminate\Contracts\Support\Arrayable;
+use stdClass;
+use Traversable;
 
 final class Normalize
 {
@@ -32,6 +34,44 @@ final class Normalize
 
         if (is_array($value)) {
             return array_map(self::value(...), $value);
+        }
+
+        return $value;
+    }
+
+    /**
+     * Normalize chart DATA (points, rows, links, categories), which often comes
+     * straight from a record. Same as `value()`, except that only an object — a
+     * `RawJs`, a `\BcMath\Number`, a builder — can put a marker in the result.
+     * A plain array shaped like one is data, not code, and becomes an empty
+     * point (`null`).
+     */
+    public static function data(mixed $value): mixed
+    {
+        if ($value instanceof Number || $value instanceof RawJs || $value instanceof Node) {
+            return self::value($value);
+        }
+
+        // Before Arrayable: Collection::toArray() would flatten the builders
+        // inside it, and their markers could no longer be told from data.
+        if ($value instanceof Traversable) {
+            return self::data(iterator_to_array($value));
+        }
+
+        if ($value instanceof Arrayable) {
+            return self::data($value->toArray());
+        }
+
+        if ($value instanceof stdClass) {
+            $data = self::data(get_object_vars($value));
+
+            return is_array($data) ? (object) $data : $data;
+        }
+
+        if (is_array($value)) {
+            return array_key_exists('__js__', $value) || array_key_exists('__number__', $value)
+                ? null
+                : array_map(self::data(...), $value);
         }
 
         return $value;

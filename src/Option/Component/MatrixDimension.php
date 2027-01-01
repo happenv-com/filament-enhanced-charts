@@ -127,7 +127,7 @@ final class MatrixDimension implements Node
             $dim['show'] = $this->show;
         }
         if ($this->data !== null) {
-            $dim['data'] = Normalize::value($this->data);
+            $dim['data'] = Normalize::data($this->data);
         }
         if ($this->length !== null) {
             $dim['length'] = $this->length;

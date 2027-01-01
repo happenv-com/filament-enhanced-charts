@@ -231,7 +231,7 @@ final class Geo implements Node
             $geo['layoutSize'] = $this->layoutSize;
         }
         if ($this->regions !== null) {
-            $geo['regions'] = Normalize::value($this->regions);
+            $geo['regions'] = Normalize::data($this->regions);
         }
 
         return $this->mergeRaw($geo);

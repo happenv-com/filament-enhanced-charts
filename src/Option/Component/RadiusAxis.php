@@ -81,7 +81,7 @@ final class RadiusAxis implements Node
         $axis = array_merge($axis, $this->axisRange());
 
         if ($this->data !== null) {
-            $axis['data'] = Normalize::value($this->data);
+            $axis['data'] = Normalize::data($this->data);
         }
 
         $axis = array_merge($axis, $this->axisLabelArray());
