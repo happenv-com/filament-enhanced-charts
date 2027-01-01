@@ -75,7 +75,7 @@ it('reads an array shaped like a marker as data, not as code', function (mixed $
 })->with([
     'an array' => [['__js__' => 'name']],
     'an object' => [(object) ['__js__' => 'name']],
-    'a collection' => [fn () => collect(['__js__' => 'name'])],
+    'a collection' => [fn (): Collection => collect(['__js__' => 'name'])],
     'a number format' => [['__number__' => ['style' => 'percent']]],
 ]);
 
