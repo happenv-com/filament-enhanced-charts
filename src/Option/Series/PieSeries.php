@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Happenv\FilamentEnhancedCharts\Option\Series;
 
 use Happenv\FilamentEnhancedCharts\Enums\RoseType;
