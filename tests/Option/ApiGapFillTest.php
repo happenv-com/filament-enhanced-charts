@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Filament\Support\RawJs;
 use Happenv\FilamentEnhancedCharts\Enums\Focus;
 use Happenv\FilamentEnhancedCharts\Enums\Symbol;
