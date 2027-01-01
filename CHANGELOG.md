@@ -2,6 +2,23 @@
 
 All notable changes to `filament-enhanced-charts` are documented in this file. Each section is written automatically from the GitHub release notes when a release is published — do not edit it by hand.
 
+## v1.8.3 - 2027-01-01
+
+<!-- Release notes generated using configuration in .github/release.yml at 1.x -->
+### What's Changed
+
+#### Dependencies
+
+* chore(deps-dev): bump prettier from 3.10.1 to 3.10.2 in the npm group by @dependabot[bot] in https://github.com/happenv-com/filament-enhanced-charts/pull/39
+* chore(deps): bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.0 in the github-actions group by @dependabot[bot] in https://github.com/happenv-com/filament-enhanced-charts/pull/38
+
+#### Other
+
+* chore: declare strict types where the current Rector asks for it by @webard in https://github.com/happenv-com/filament-enhanced-charts/pull/45
+* fix: chart data shaped like a code marker is read as data by @webard in https://github.com/happenv-com/filament-enhanced-charts/pull/44
+
+**Full Changelog**: https://github.com/happenv-com/filament-enhanced-charts/compare/v1.8.2...v1.8.3
+
 ## v1.8.2 - 2026-12-19
 
 <!-- Release notes generated using configuration in .github/release.yml at 1.x -->
