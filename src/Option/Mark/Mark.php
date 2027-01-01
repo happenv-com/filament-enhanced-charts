@@ -76,7 +76,7 @@ abstract class Mark implements Node
 
     final public function toArray(): array
     {
-        $mark = ['data' => Normalize::value($this->data)];
+        $mark = ['data' => Normalize::data($this->data)];
 
         $mark = array_merge($mark, $this->markConfig());
 

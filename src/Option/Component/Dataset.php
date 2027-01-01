@@ -83,7 +83,7 @@ final class Dataset implements Node
      */
     public function source(iterable $source): self
     {
-        $this->source = Normalize::value(Normalize::list($source));
+        $this->source = Normalize::data(Normalize::list($source));
 
         return $this;
     }

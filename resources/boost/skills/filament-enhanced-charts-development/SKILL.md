@@ -110,6 +110,7 @@ Option::make()
 
 - `raw()` merges associative arrays recursively; a **list** in raw replaces the typed list wholesale. Prefer typed methods; `raw()` is the escape hatch. `Option::make()->raw($wholeEChartsArray)` is a valid way to port an existing option.
 - `RawJs` works in typed setters whose signature accepts it (`formatter()`, `axisLabel()`, `valueFormatter()`, `renderItem()`, `symbolSize()`, `animationDelay()` and friends, `labelLayout()`, `interval()`, `Tooltip::position()`) and in data values; the `echarts` global is available inside. It is serialized as `['__js__' => '...']` and revived in the browser, so **never build JS from user input** (it is executed).
+- In data (`data()`, `Dataset::source()`, `links()`, `nodes()`, `categories()`, `regions()`, `indicator()`, the column shortcuts) only a `RawJs` object is code. A hand-written `['__js__' => '...']` array there is treated as data and becomes an empty point (`null`).
 - Values passed to `raw()` are merged as given, **not** normalized: a `RawJs` inside `raw([...])` is not turned into a marker and will not run. Write the marker yourself: `->raw(['tooltip' => ['formatter' => ['__js__' => '(p) => p.name']]])`.
 
 ## Feeding data

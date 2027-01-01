@@ -227,10 +227,10 @@ final class GraphSeries extends Series
             $series['draggable'] = $this->draggable;
         }
         if ($this->links !== null) {
-            $series['links'] = Normalize::value($this->links);
+            $series['links'] = Normalize::data($this->links);
         }
         if ($this->categories !== null) {
-            $series['categories'] = Normalize::value($this->categories);
+            $series['categories'] = Normalize::data($this->categories);
         }
         if ($this->force !== null) {
             $series['force'] = $this->force;

@@ -37,6 +37,6 @@ trait HasData
      */
     protected function dataArray(): array
     {
-        return $this->data !== null ? ['data' => Normalize::value($this->data)] : [];
+        return $this->data !== null ? ['data' => Normalize::data($this->data)] : [];
     }
 }

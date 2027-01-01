@@ -136,7 +136,7 @@ final class Radar implements Node
 
     public function toArray(): array
     {
-        $radar = ['indicator' => Normalize::value($this->indicator)];
+        $radar = ['indicator' => Normalize::data($this->indicator)];
 
         if ($this->shape !== null) {
             $radar['shape'] = $this->shape;

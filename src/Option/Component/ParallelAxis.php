@@ -127,7 +127,7 @@ final class ParallelAxis implements Node
             $axis['inverse'] = $this->inverse;
         }
         if ($this->data !== null) {
-            $axis['data'] = Normalize::value($this->data);
+            $axis['data'] = Normalize::data($this->data);
         }
         if ($this->nameLocation !== null) {
             $axis['nameLocation'] = $this->nameLocation;
